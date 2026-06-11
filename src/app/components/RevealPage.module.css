@@ -1,0 +1,25 @@
+/* ... todo el CSS anterior, más añadir al final: */
+
+.routeBtn {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.9rem 2.2rem;
+  background: transparent;
+  border: 1px solid rgba(242,232,217,0.3);
+  color: var(--cream);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s;
+  animation: fadeUp 0.6s 0.8s ease both;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.routeBtn:hover {
+  border-color: var(--cream);
+  background: rgba(242,232,217,0.06);
+}
