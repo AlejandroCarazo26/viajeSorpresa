@@ -1,0 +1,77 @@
+.carta {
+  width: 110px;
+  height: 155px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(166,124,58,0.35);
+  position: relative;
+  cursor: default;
+  opacity: 0;
+  transform: translateY(16px) scale(0.94);
+  transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease;
+  flex-shrink: 0;
+  background: #EDE8DF;
+  box-shadow: 0 4px 20px rgba(44,36,32,0.10);
+}
+
+.carta.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.carta:hover {
+  box-shadow: 0 8px 32px rgba(44,36,32,0.18);
+  transform: translateY(-3px) scale(1);
+}
+
+.imagen {
+  width: 100%;
+  height: 100%;
+}
+
+.imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #E8E2D5 0%, #DDD6C8 100%);
+}
+
+.placeholder::after {
+  content: '✦';
+  font-size: 1.4rem;
+  color: rgba(166,124,58,0.35);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(44,36,32,0.82) 0%, rgba(44,36,32,0.1) 50%, transparent 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 0.55rem 0.5rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.carta:hover .overlay {
+  opacity: 1;
+}
+
+.titulo {
+  font-family: var(--font-display);
+  font-size: 0.63rem;
+  color: white;
+  line-height: 1.25;
+  text-align: center;
+  width: 100%;
+  letter-spacing: 0.02em;
+}

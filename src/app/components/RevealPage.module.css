@@ -1,25 +1,199 @@
-/* ... todo el CSS anterior, más añadir al final: */
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem 5rem;
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(166,124,58,0.06) 0%, transparent 60%);
+}
+
+.letter {
+  max-width: 580px;
+  width: 100%;
+  text-align: center;
+  animation: fadeUp 1s ease both;
+}
+
+.eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+
+.greeting {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 7vw, 3.4rem);
+  font-weight: 400;
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: 2.5rem;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.body p {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 2.5vw, 1.1rem);
+  color: var(--cream);
+  line-height: 1.75;
+  opacity: 0.85;
+}
+
+.lead {
+  font-family: var(--font-display) !important;
+  font-size: clamp(1.1rem, 3vw, 1.4rem) !important;
+  color: var(--cream) !important;
+  opacity: 1 !important;
+  letter-spacing: 0.04em;
+}
+
+.buildup {
+  font-family: var(--font-body) !important;
+  font-size: clamp(1.05rem, 2.5vw, 1.15rem) !important;
+  color: var(--muted) !important;
+  margin-top: 0.5rem;
+}
+
+.revealArea {
+  margin: 2.5rem auto 0;
+  display: flex;
+  justify-content: center;
+}
+
+.cover {
+  position: relative;
+  padding: 1.4rem 3rem;
+  background: white;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(166,124,58,0.08);
+  transition: box-shadow 0.3s, transform 0.2s;
+}
+
+.cover:hover {
+  box-shadow: 0 6px 28px rgba(166,124,58,0.16);
+  transform: translateY(-2px);
+}
+
+.coverInner {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.coverText {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.coverIcon {
+  color: var(--gold-lt);
+  font-size: 0.7rem;
+}
+
+.destination {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.destinationText {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 16vw, 8rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: linear-gradient(135deg, #A67C3A 0%, #2C2420 45%, #C4846B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: revealText 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  position: relative;
+  z-index: 2;
+}
+
+.glow {
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(166,124,58,0.15) 0%, transparent 70%);
+  animation: glowPulse 2s ease-out both;
+  pointer-events: none;
+}
+
+.postReveal {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 2rem;
+  animation: fadeUp 0.6s 0.5s ease both;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
 
 .routeBtn {
   display: inline-block;
   margin-top: 1.5rem;
   padding: 0.9rem 2.2rem;
-  background: transparent;
-  border: 1px solid rgba(242,232,217,0.3);
-  color: var(--cream);
+  background: var(--gold);
+  border: none;
+  color: white;
   font-family: var(--font-ui);
   font-size: 0.85rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   border-radius: 4px;
   cursor: pointer;
-  transition: border-color 0.25s, background 0.25s;
+  transition: background 0.25s, transform 0.15s;
   animation: fadeUp 0.6s 0.8s ease both;
   opacity: 0;
   animation-fill-mode: forwards;
 }
 
 .routeBtn:hover {
-  border-color: var(--cream);
-  background: rgba(242,232,217,0.06);
+  background: var(--cream);
+  transform: translateY(-1px);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes revealText {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) translateY(20px);
+    letter-spacing: -0.1em;
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08) translateY(0);
+    letter-spacing: 0.12em;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    letter-spacing: 0.08em;
+  }
+}
+
+@keyframes glowPulse {
+  0%   { opacity: 0; transform: scale(0.5); }
+  40%  { opacity: 1; }
+  100% { opacity: 0.4; transform: scale(1.2); }
 }

@@ -11,14 +11,17 @@
 }
 
 :root {
-  --bg: #0D0A0B;
-  --cream: #F2E8D9;
-  --gold: #C9A84C;
-  --rose: #E8C4B8;
-  --muted: #8A7F7A;
+  --bg:      #FAF7F2;
+  --bg-map:  #EDE8DF;
+  --cream:   #2C2420;
+  --gold:    #A67C3A;
+  --gold-lt: #C9A84C;
+  --rose:    #C4846B;
+  --muted:   #8A7F7A;
+  --border:  rgba(44,36,32,0.12);
   --font-display: 'Playfair Display', Georgia, serif;
-  --font-body: 'Lora', Georgia, serif;
-  --font-ui: 'Inter', system-ui, sans-serif;
+  --font-body:    'Lora', Georgia, serif;
+  --font-ui:      'Inter', system-ui, sans-serif;
 }
 
 html, body {

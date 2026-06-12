@@ -1,0 +1,127 @@
+.wrapper {
+  height: 100vh;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  position: relative;
+  scroll-behavior: auto;
+}
+
+.scrollSpace {
+  height: 600vh;
+  pointer-events: none;
+}
+
+.stickyMap {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  margin-top: -600vh;
+}
+
+.header {
+  text-align: center;
+  padding: 1.6rem 0 0.8rem;
+  z-index: 10;
+  position: relative;
+  width: 100%;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.headerEyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.35rem;
+}
+
+.headerTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 400;
+  color: var(--cream);
+}
+
+/* Mapa ocupa todo el espacio restante */
+.mapContainer {
+  width: 100%;
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #E8E2D8;
+}
+
+.mapZoom {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.svgMap {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.rutaPath {
+  transition: stroke-dashoffset 0.04s linear;
+}
+
+/* 
+  Las cartas se posicionan FUERA del mapZoom (no se ven afectadas por el zoom)
+  Viven directamente en mapContainer, en coordenadas absolutas del viewport del mapa
+*/
+.cartasOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.cartasOverlay > * {
+  pointer-events: all;
+}
+
+.cartasGroup {
+  position: absolute;
+  display: flex;
+  gap: 10px;
+  /* El translate centra el grupo horizontalmente sobre el punto */
+  transform: translate(-50%, -108%);
+}
+
+.cartaAlgarve {
+  position: absolute;
+  transform: translate(-50%, -108%);
+}
+
+.scrollHint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: opacity 0.6s ease;
+  animation: blink 2.2s ease-in-out infinite;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0.9; }
+  50%       { opacity: 0.2; }
+}

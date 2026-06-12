@@ -1,19 +1,11 @@
-'use client';
+import MapaRuta from './components/MapaRuta';
+import styles from './page.module.css';
 
-import { useState } from 'react';
-import PasswordGate from './components/PasswordGate';
-import RevealPage from './components/RevealPage';
-
-export default function Home() {
-  const [authenticated, setAuthenticated] = useState(false);
-
+export default function RutaPage() {
   return (
-    <main>
-      {!authenticated ? (
-        <PasswordGate onSuccess={() => setAuthenticated(true)} />
-      ) : (
-        <RevealPage />
-      )}
+    <main className={styles.main}>
+      <MapaRuta />
     </main>
   );
 }
+

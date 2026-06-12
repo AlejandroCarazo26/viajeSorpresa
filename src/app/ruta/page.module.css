@@ -1,0 +1,4 @@
+.main {
+  background: var(--bg-map);
+  min-height: 100vh;
+}
